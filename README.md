@@ -1,6 +1,6 @@
 # k-scene-gltf
 
-K1481 · 三维模型交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1481 · 三维模型交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K glTF 2.0/GLB 二进制资产头校验器，验证 glTF 魔数、版本==2、总长度匹配与首块 JSON 块类型及 4 字节对齐。
 
@@ -11,7 +11,7 @@ K1481 · 三维模型交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import scene_gltf;`：
 
 ```sh
-k add kense-labs/k-scene-gltf --version "^0.1.0"
+k add kense-labs/k-scene-gltf --version "^0.1.1"
 k lock
 k audit
 ```

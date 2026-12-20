@@ -1,4 +1,4 @@
-namespace core;
+namespace scene_gltf_core;
 
 import std;
 

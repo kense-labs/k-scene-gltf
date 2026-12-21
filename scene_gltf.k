@@ -11,7 +11,7 @@ struct GltfAsset {
     total_bytes:      i64  = 0,
 }
 
-fn gltf_diagnostic(rc: i64) -> const u8[:] {
+inline fn gltf_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_glb_magic"; }
     if rc == 2 { return "unsupported_gltf_version"; }
@@ -20,11 +20,11 @@ fn gltf_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_glb_fixture(magic_ok: bool, version: i64, json_bytes: i64, bad_chunk_type: bool) -> u8[>..] {
+inline fn build_glb_fixture(magic_ok: bool, version: i64, json_bytes: i64, bad_chunk_type: bool) -> u8[>..] {
     return scene_gltf_core::build_glb(magic_ok, version, json_bytes, bad_chunk_type);
 }
 
-fn load_asset(data: const u8[:]) -> GltfAsset {
+inline fn load_asset(data: const u8[:]) -> GltfAsset {
     if data.len < 20 || data[0] != 103 || data[1] != 108 || data[2] != 84 || data[3] != 70 {
         return GltfAsset { ok: false, rc: 1, .. };
     }
@@ -34,7 +34,7 @@ fn load_asset(data: const u8[:]) -> GltfAsset {
     }
     let total = scene_gltf_core::u32_le(data, 8);
     let c_len = scene_gltf_core::u32_le(data, 12);
-    if total != data.len || c_len <= 0 || (c_len % 4) != 0 || 20 + c_len > data.len {
+    if total != data.len || c_len <= 0 || (c_len & 3) != 0 || 20 + c_len > data.len {
         return GltfAsset { ok: false, rc: 3, .. };
     }
     if data[16] != 74 || data[17] != 83 || data[18] != 79 || data[19] != 78 {
